@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ping privacy policy · Izumo</title>
+<meta name="description" content="How the AI ping Android app connects to a private relay, handles delivery data and lets you control your information.">
+<meta name="theme-color" content="#faf9f3">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="AI ping privacy policy · Izumo">
+<meta property="og:description" content="How the AI ping Android app connects to a private relay, handles delivery data and lets you control your information.">
+<meta property="og:image" content="https://ryonawa.github.io/ai-ping-setup/icon.png">
+<link rel="canonical" href="https://ryonawa.github.io/ai-ping-setup/privacy/">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header class="wrap"><a class="brand" href="../" aria-label="AI ping home"><img alt="" width="40" height="40" src="../icon.png">AI ping</a><nav><a href="../#setup">Setup</a><a href="../privacy/">Privacy</a><a class="gh" href="https://github.com/RyoNawa/ai-ping-setup">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main class="policy">
+<a class="link" href="../">← AI ping</a><h1>Privacy policy</h1><p>AI ping for Android · Izumo<br>jp.izumo.aiping · Effective December 28, 2026</p>
+<h2>How it works</h2>
+<p>AI ping lets your chosen AI ask Google Clock to start a timer or schedule an alarm. You set up and control your own relay and Firebase project. Izumo provides the app and does not operate a central inbox for your pings. AI ping contains no advertising and does not enable Firebase Analytics.</p>
+<h2>Data used for delivery</h2>
+<p>When you connect, AI ping uses Firebase Cloud Messaging and Firebase Installations. Google processes installation identifiers, registration tokens and service information for delivery. <a href="https://firebase.google.com/support/privacy">Google describes the data processed by these SDKs</a>. Your AI service and hosting provider process data under their respective terms.</p>
+<p>Your relay receives the phone’s registration token, request IDs, alarm labels, requested times, delivery states and timestamps. To diagnose missed requests, the app sends status information to your relay even in the background. It includes versions, permissions, availability of Google Clock, lock, screen, battery and power states, network type, time zone, uptime, restart count and messaging priority. Your authorized AI can read relay status. The app does not read your screen, contacts, location or existing alarms.</p>
+<h2>Storage and control</h2>
+<p>The app stores the connection encrypted with an Android Keystore key. It also stores delivery state, a registration token, diagnostics and a local event journal in app storage. Android cloud backup is disabled. The app contacts your relay over HTTPS. Anyone who controls your relay may send you requests. Keep connection details secret and use a relay you trust.</p>
+<p>Google Clock stores the timers and alarms you request. Labels may be visible on the lock screen. Pause pings to block new Clock requests. Status reports can continue while paused. Manage existing timers and alarms in Google Clock.</p>
+<p>Clear AI ping storage in Android settings or uninstall it to remove its local data. The relay keeps its database records until you delete them. Delete the relay database, credentials and Firebase resources separately when you stop using them. Hosting providers may retain logs or backups under their own policies. Removing AI ping does not clear your AI service’s conversation history.</p>
+<h2>Contact</h2>
+<p>Contact Izumo at <a href="mailto:aiping@kasugakoki.jp">aiping@kasugakoki.jp</a> for support or privacy questions. Do not send connection details or tokens.</p>
+</main>
+<footer class="wrap"><a class="brand" href="../"><img src="../icon.png" alt="" width="30" height="30">AI ping</a><span>Android · Izumo</span><a href="mailto:aiping@kasugakoki.jp">Support</a><a href="../privacy/">Privacy</a><a href="https://github.com/RyoNawa/ai-ping-setup/releases">Releases</a></footer>
+</body></html>
