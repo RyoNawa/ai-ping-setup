@@ -1,0 +1,122 @@
+[
+  {
+    "name": "connection_status",
+    "description": "Check connection and setup. This does not prove the phone is currently reachable.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "title": "Check connection"
+  },
+  {
+    "name": "ping",
+    "description": "Get the paired user's attention through their Android Clock app: a five-second timer pings now, or an alarm pings at the requested time. Use only when the user has authorized a call, including an agreed decision or deadline that blocks further work. First prepare the question and any independent work. Put the specific reason in label, normally followed by (AI ping). Acceptance is not proof of registration or ringing.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "New UUID v4 for each intended alarm. Reuse the exact id and arguments after a timeout."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "alarm",
+            "timer"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Name displayed by the phone Clock app. Start with the specific reason in the user's language. By default append (AI ping), for example: Please approve the quote (AI ping). Respect any exact label explicitly requested by the user. The complete label must fit within 80 characters. Do not include secrets; the name may appear on the lock screen."
+        },
+        "alarm_at": {
+          "type": "string",
+          "description": "For alarm only. ISO time with explicit zone, whole minute within 24 hours."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "title": "Ping the user"
+  },
+  {
+    "name": "request_status",
+    "description": "Read delivery and phone acknowledgement for a request. Never report registration or ringing from a dispatch acknowledgement alone.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "title": "Check a request"
+  },
+  {
+    "name": "probe_phone",
+    "description": "Send a silent connectivity probe. It never opens Clock or rings. Allow up to six hours for normal-priority delivery when the phone is idle. Check request_status later. One missing reply does not prove the phone is offline.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "UUID v4; reuse on retry"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    },
+    "title": "Check the phone silently"
+  },
+  {
+    "name": "repeat_probe",
+    "description": "Repeat a recent acknowledged silent probe, with the same ID, at most once to verify duplicate suppression. Never requests Clock or ringing. Only the relay owner can do this.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true
+    },
+    "title": "Check duplicate suppression"
+  }
+]

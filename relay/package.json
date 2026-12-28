@@ -1,0 +1,9 @@
+{
+  "name": "ai-ping-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/bridge.test.mjs"
+  }
+}
